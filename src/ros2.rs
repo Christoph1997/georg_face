@@ -105,7 +105,7 @@ pub fn run(state: AppState) -> Result<(), Box<dyn std::error::Error>> {
     // Gaze topic: the eyes follow the person at this position.
     spawner.spawn_local(async move {
         while let Some(p) = gaze_sub.next().await {
-            crate::face::set_gaze((p.x as f32)/1000, (p.y as f32)/1000);
+            crate::face::set_gaze(p.data[0]/1000, p.data[1]/1000);
         }
     })?;
 
