@@ -32,7 +32,7 @@ pub const ASK_TEXT_ACTION: &str = "/face/ask_text";
 /// `z` is ignored: x and y are positions in the camera image, so a taller or
 /// closer person already appears higher in the image (y). In a camera frame z
 /// would be the distance, which a flat display cannot show.
-pub const GAZE_TOPIC: &str = "/face/gaze";
+pub const GAZE_TOPIC: &str = "pib/face/gaze";
 
 // Values of `Confirm.action` result.answer.
 const ANSWER_NO: u8 = 0;
