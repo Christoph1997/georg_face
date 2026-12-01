@@ -32,7 +32,7 @@ pub const ASK_TEXT_ACTION: &str = "/face/ask_text";
 /// `z` is ignored: x and y are positions in the camera image, so a taller or
 /// closer person already appears higher in the image (y). In a camera frame z
 /// would be the distance, which a flat display cannot show.
-pub const GAZE_TOPIC: &str = "pib/face/gaze";
+pub const GAZE_TOPIC: &str = "/face_center";
 
 // Values of `Confirm.action` result.answer.
 const ANSWER_NO: u8 = 0;
@@ -72,7 +72,7 @@ pub fn run(state: AppState) -> Result<(), Box<dyn std::error::Error>> {
     let mut gaze_sub = node
         .lock()
         .unwrap()
-        .subscribe::<r2r::geometry_msgs::msg::Point>(GAZE_TOPIC, QosProfile::default())?;
+        .subscribe::<r2r::std_msgs::msg::Float32MultiArray>(GAZE_TOPIC, QosProfile::default())?;
     let mut confirm_requests = node
         .lock()
         .unwrap()
@@ -105,7 +105,7 @@ pub fn run(state: AppState) -> Result<(), Box<dyn std::error::Error>> {
     // Gaze topic: the eyes follow the person at this position.
     spawner.spawn_local(async move {
         while let Some(p) = gaze_sub.next().await {
-            crate::face::set_gaze(p.x as f32, p.y as f32);
+            crate::face::set_gaze((p.x as f32)/1000, (p.y as f32)/1000);
         }
     })?;
 
